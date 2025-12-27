@@ -1,0 +1,16 @@
+[package]
+name = "ZKYCCommitment"
+version = "1.0.0"
+authors = []
+
+[addresses]
+zkyc_addr = "f48a374757d73270b78d86d847c01d9aebcc39e1d642926a8702df846d5254fb"
+
+[dev-addresses]
+
+[dependencies.AptosFramework]
+git = "https://github.com/aptos-labs/aptos-framework.git"
+rev = "mainnet"
+subdir = "aptos-framework"
+
+[dev-dependencies]

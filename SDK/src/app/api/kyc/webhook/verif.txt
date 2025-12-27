@@ -1,0 +1,78 @@
+{
+  type: 'VERIFICATION_COMPLETED',
+  request_id: 'cd56ed311fb5f24cfc1a44b84b2d06a30ae4',
+  verification_id: 'c3926bef1deaf240c019f1181447b88cfc82',
+  applicant_id: '8fc6db901ef54244821bd9a824a676c05f63',
+  form_id: '933a6d1b18ad424d2319543821018d9c123e',
+  form_token: 'f1a3c4861aefa24d04180dd80f85440ed32b',
+  status: 'completed',
+  verified: true,
+  verifications: {
+    profile: { verified: true, comment: '', decline_reasons: [] },
+    document: { verified: true, comment: '', decline_reasons: [] },
+    database_screening: { verified: true, comment: '', decline_reasons: [], databases: [] }
+  },
+  applicant: {
+    applicant_id: '8fc6db901ef54244821bd9a824a676c05f63',
+    external_applicant_id: null,
+    type: 'PERSON',
+    created_at: '2025-12-18 09:41:52',
+    profile_status: 'valid',
+    profile_comment: '',
+    first_name: 'Wahid',
+    origin_first_name: 'وحيد',
+    middle_name: '',
+    origin_middle_name: '',
+    last_name: 'Laaleg',
+    origin_last_name: 'لعلك',
+    residence_country: 'MA',
+    nationality: '',
+    dob: '2001-12-14',
+    gender: 'M',
+    email: '',
+    phone: '',
+    phone_status: null,
+    wallet_address: null,
+    telegram_username: null,
+    pep: 'false',
+    custom_field_1: null,
+    custom_field_2: null,
+    custom_field_3: null,
+    custom_field_4: null,
+    custom_field_5: null,
+    decline_reasons_ids: null,
+    person_id: 38304626,
+    decline_reasons: [],
+    addresses: [],
+    documents: [ [Object] ],
+    questionnaires: [],
+    verification_status: 'valid',
+    verifications_count: 1,
+    form_verifications_count: null
+  },
+  client_info: {
+    ip: '105.155.80.168',
+    device: {
+      user_agent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36',
+      model: null,
+      type: null,
+      vendor: null,
+      engine: [Object],
+      os: [Object],
+      browser: [Object]
+    },
+    address: {
+      city: 'Casablanca',
+      region: 'Casablanca-Settat',
+      country_code: 'MA'
+    },
+    location: { latitude: 33.592201, longitude: -7.6184 }
+  },
+  verification_statuses: {
+    duplicates: [],
+    ludoman: null,
+    agreed_with_tc: null,
+    face_match_confidence: null
+  },
+  verification_attempts_left: null
+}

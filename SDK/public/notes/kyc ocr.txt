@@ -1,0 +1,162 @@
+// File: ./app/kyc/page.tsx
+'use client'
+
+import { useState, ChangeEvent } from 'react'
+
+type InitiateResult = {
+  verify?: {
+    redirect_url?: string
+    reference?: string
+    [key: string]: any
+  }
+  status?: Record<string, any>
+  ocr?: Record<string, any>
+  error?: string
+
+  // ← added
+  reference?: string
+  event?: string
+  email?: string
+  country?: string
+  verification_data?: any
+  info?: any
+  verification_result?: any
+}
+
+export default function KycPage() {
+  const [email, setEmail] = useState('')
+  const [documentProof, setDocumentProof] = useState<string | null>(null)
+  const [result, setResult] = useState<InitiateResult | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = () => setDocumentProof(reader.result as string)
+    reader.readAsDataURL(file)
+  }
+
+  const handleSubmit = async () => {
+    if (!email || !documentProof) {
+      setError('Please provide both email and a photo of your ID.')
+      return
+    }
+    setLoading(true)
+    setError(null)
+
+    try {
+      setEmail('laalegwahid1234@gmail.com')
+      const res = await fetch('/api/kyc/initiate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, documentProof }),
+      })
+      const data = (await res.json()) as InitiateResult
+      console.log('KYC response:', data)
+
+      if (!res.ok) {
+        throw new Error(data.error ?? `HTTP ${res.status}`)
+      }
+
+      setResult(data)
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : String(err))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div className="max-w-md mx-auto p-6 space-y-6 bg-black text-white rounded-lg shadow-lg">
+      <h1 className="text-2xl font-semibold text-[#C5FF4A]">
+        Legal‑ID Verification
+      </h1>
+
+      {!result ? (
+        <>
+          <label className="block">
+            <span className="block mb-1 text-white">
+              Take a photo of your ID:
+            </span>
+            <input
+              type="file"
+              accept="image/*"
+              capture="environment"
+              onChange={handleFileChange}
+              className="block w-full bg-transparent border border-[#C5FF4A] rounded py-2 px-3 text-white focus:outline-none focus:ring-2 focus:ring-[#C5FF4A]"
+            />
+          </label>
+
+          {documentProof && (
+            <img
+              src={documentProof}
+              alt="ID preview"
+              className="mt-2 w-full object-contain border-2 border-[#C5FF4A] rounded"
+            />
+          )}
+
+          {error && <p className="text-red-500">{error}</p>}
+
+          <button
+            onClick={handleSubmit}
+            disabled={loading}
+            className="w-full py-2 bg-[#C5FF4A] text-black font-semibold rounded disabled:opacity-50"
+          >
+            {loading ? 'Processing…' : 'Start Verification'}
+          </button>
+        </>
+      ) : (
+        <div className="space-y-4">
+          {/* 1. Redirect link */}
+          {result.verify?.redirect_url && (
+            <div className="p-4 border-2 border-[#C5FF4A] rounded bg-gray-900">
+              <p className="mb-2 text-white">
+                <strong className="text-[#C5FF4A]">Continue verification:</strong>
+              </p>
+              <a
+                href={result.verify.redirect_url}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#C5FF4A] underline"
+              >
+                Open Shufti Pro Verification
+              </a>
+            </div>
+          )}
+
+          {/* 2. Status response */}
+          {result.status && (
+            <div className="p-4 border-2 border-[#C5FF4A] rounded bg-gray-900">
+              <h2 className="font-semibold mb-2 text-[#C5FF4A]">
+                Verification Status
+              </h2>
+              <pre className="whitespace-pre-wrap text-sm text-white">
+                {JSON.stringify(result.status, null, 2)}
+              </pre>
+            </div>
+          )}
+
+          {/* 3. OCR response */}
+          {result.ocr && (
+            <div className="p-4 border-2 border-[#C5FF4A] rounded bg-gray-900">
+              <h2 className="font-semibold mb-2 text-[#C5FF4A]">
+                OCR Data
+              </h2>
+              <pre className="whitespace-pre-wrap text-sm text-white">
+                {JSON.stringify(result.ocr, null, 2)}
+              </pre>
+            </div>
+          )}
+
+          {result.error && (
+            <p className="text-red-500">
+              <strong>Error:</strong> {result.error}
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}

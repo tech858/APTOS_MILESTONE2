@@ -1,0 +1,53 @@
+{
+  "name": "zkyc-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@aptos-labs/ts-sdk": "^1.26.0",
+    "@aptos-labs/wallet-adapter-react": "^7.2.7",
+    "@aws-sdk/client-ses": "^3.940.0",
+    "@t3-oss/env-core": "latest",
+    "@t3-oss/env-nextjs": "latest",
+    "@upstash/ratelimit": "^2.0.6",
+    "@upstash/redis": "latest",
+    "better-auth": "latest",
+    "clsx": "latest",
+    "crypto-js": "^4.2.0",
+    "drizzle-orm": "latest",
+    "face-api.js": "^0.20.0",
+    "framer-motion": "latest",
+    "geist": "^1.5.1",
+    "next": "^16.0.10",
+    "postgres": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-icons": "^5.5.0",
+    "react-webcam": "^7.2.0",
+    "tailwind-merge": "latest",
+    "tweetnacl": "^1.0.3",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "latest",
+    "@types/crypto-js": "^4.2.2",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "drizzle-kit": "latest",
+    "eslint": "latest",
+    "eslint-config-next": "latest",
+    "eslint-config-prettier": "latest",
+    "tailwindcss": "latest",
+    "tw-animate-css": "latest",
+    "typescript": "latest"
+  },
+  "resolutions": {
+    "esbuild": ">=0.25.0"
+  }
+}
